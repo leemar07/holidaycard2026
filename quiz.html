@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Day!</title>
+  <link rel="icon" type="image/png" href="media/book icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+        font-family: 'boho';
+        src: url('media/BohemianSoul.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    body {
+      background-image: url('media/booktree.jpg');
+      background-size: auto;
+      background-repeat: repeat;
+      font-family: 'boho', cursive; 
+      padding: 1em;
+      color: #5e3a50;
+    }
+  
+    .box18 {
+      margin: 1em auto;
+      max-width: 700px;
+    }
+  
+    .box-top, .box-bottom {
+      background-size: contain;
+    }
+  
+    .box-top {
+      background-image: url('media/f-kado1.gif'), url('media/f-kado2.gif');
+      background-position: top left, top right;
+      background-repeat: no-repeat, no-repeat;
+      height: 77px;
+    }
+  
+    .u01 {
+      background: url('media/f-ue.gif') repeat-x;
+      height: 77px;
+      margin: 0 75px 0 74px;
+    }
+  
+    .box-center {
+      background-image: url('media/f-migi.gif'), url('media/f-hidari.gif');
+      background-position: top right, top left;
+      background-repeat: repeat-y, repeat-y;
+    }
+  
+    .box-inner {
+      background: #adceb8;
+      margin: 0 75px 0 74px;
+      padding: 1em;
+    }
+  
+    .box-bottom {
+      background-image: url('media/f-kado3.gif'), url('media/f-kado4.gif');
+      background-position: top left, top right;
+      background-repeat: no-repeat, no-repeat;
+      height: 76px;
+    }
+  
+    .s01 {
+      background: url('media/f-sita.gif') repeat-x;
+      height: 76px;
+      margin: 0 75px 0 74px;
+    }
+  
+    #chat-container::-webkit-scrollbar {
+      display: none;
+    }
+  
+    #chat-container {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+
+  
+    @media (max-width: 640px) {
+        .u01,
+        .s01,
+        .box-inner {
+            margin: 0 10px;
+        }
+
+        .box-inner {
+            padding: 1.25em;
+            min-height: 90vh;
+        }
+
+        .box18 {
+            width: 100%;
+        }
+
+        .box-top,
+        .box-bottom {
+            background-size: 10%;
+        }
+
+        #chat-container {
+            min-height: 70vh;
+            max-height: none;
+        }
+        }
+
+        .typing {
+      display: inline-block;
+      width: 3em;
+      text-align: center;
+    }
+
+    .typing span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin: 0 2px;
+      background-color: #831843;
+      border-radius: 50%;
+      animation: typingBlink 1.4s infinite both;
+    }
+
+    .typing span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typingBlink {
+      0%, 80%, 100% {
+        opacity: 0.2;
+      }
+      40% {
+        opacity: 1;
+      }
+    }
+
+  </style>
+</head>
+<body>
+     <!-- Info -->
+  <div class="fixed top-4 right-4 z-50">
+    <button id="info-btn" class="bg-white text-pink-700 border border-pink-300 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-pink-100 transition font-bold text-lg" title="About this quiz">
+      i
+    </button>
+    <div id="info-box" class="hidden absolute right-0 mt-2 w-64 bg-white border border-pink-300 rounded-lg shadow-lg p-4 text-sm">
+      <p class="text-pink-800">
+        This mediocre quiz was copy paste mangled together by <strong>Millbrae Library Staff</strong> after kidnapping the code from <em>Manasvi Naik</em>!<br>
+        Merry Crisis, Snappy Holiyays, and enjoy the New Year! <br>
+        <a href="https://www.smcl.org" target="_blank" class="text-pink-600 underline hover:text-pink-800">
+          SMCL ↗
+        </a>
+      </p>
+    </div>
+  </div>
+    <div class="box18">
+        <div class="box-top">
+          <div class="u01"></div>
+        </div>
+        <div class="box-center">
+          <div class="box-inner rounded-2xl p-2 sm:p-4">
+            <div class="bg-[#fff0f5] rounded-2xl w-full  min-h-[60vh] max-h-[60vh] overflow-y-auto flex flex-col" id="chat-container">
+                <div id="chat" class="flex flex-col gap-3 text-sm sm:text-xl text-pink-900 font-boho flex-grow pb-40 px-2 sm:px-4"></div>
+
+              <div id="options" class="flex flex-col gap-2 pt-2 px-2 text-sm sm:text-xl sm:px-4 font-boho bg-[#fff0f5] sticky bottom-0 z-10 pb-4"></div>
+            </div>
+          </div>
+        </div>
+        <div class="box-bottom">
+          <div class="s01"></div>
+        </div>
+      </div>
+
+  <script>
+    const introMessages = [
+    "After a long year, it's finally time...",
+    "...for another unusual holiday card.",
+    "Your phone buzzes beside you.",
+    `New Message from: Millbrae Library`,
+    "It’s not just a message — it’s an invitation.",
+    "What Library Object Are You is a whimsical little personality quiz that pairs your vibe with something at the library! Answer honestly and enjoy the adventure~",
+    "Shall we begin?"
+    ];
+
+        const introOptions = [
+        { text: "Let's Go!", next: "beginQuiz" }
+    ];
+    const questions = [
+          {
+          q: "You head to the library. What time is it?",
+          options: [
+          { text: "10am, right at opening!", value: ['C', 'D', 'B', 'J'] },
+          { text: "when I get off work ", value: ['C', 'E', 'A'] },
+          { text: "did the library always close at 5pm?", value: ['F', 'G'] },
+          { text: "time for a nap", value: ['H', 'I'] }
+          ]
+          },
+          {
+          q: "You arrive at the library and...",
+          options: [
+          { text: "head straight for the holds", value: ['F', 'I', 'D'] },
+          { text: "join your favorite program", value: ['J', 'A', 'F', 'B'] },
+          { text: "just hang out and enjoy the vibes", value: ['I', 'G', 'C'] },
+          { text: "ask where the restroom is", value: ['G', 'H', 'I', 'E'] }
+          ]
+
+          },
+          {
+          q: "Registration for a cool craft program opens in two minutes! What's your method?",
+          options: [
+          { text: "Call 1-833-YES-SMCL!", value: ['B', 'E'] },
+          { text: "register online at smcl.org.", value: ['J', 'H', 'I', 'J', 'C'] },
+          { text: "multiple devices ready & refresh every 5 seconds.", value: ['J', 'D', 'A'] },
+          { text: "boot up your scalping software so it'll autoregister for you ASAP", value: ['G', 'F'] }
+          ]
+
+          },
+          {
+          q: "You need to make a few copies, but the machine isn't working. What do you do? ",
+          options: [
+          { text: "Read the posted instructions and try following them.", value: ['B', 'J', 'E', 'D'] },
+          { text: "Assert dominance. Yell at the machine.", value: ['E', 'F', 'G', 'C'] },
+          { text: "Ask staff for help", value: ['E', 'A', 'H', 'I'] },
+          { text: "Look up the nearest print shop instead.", value: ['C', 'D'] }
+          ]
+
+          },
+          {
+          q: "You accidentally left an item in the library. What was it?",
+          options: [
+          { text: "A sentimental bookmark", value: ['B', 'F', 'H'] },
+          { text: "an insulated coffee tumbler (hope the milk didn't go bad)", value: ['G', 'C', 'D'] },
+          { text: "oh no! where's my library card??", value: ['E', 'J', 'I'] },
+          { text: "phone, credit card, ID, keys, dignity...", value: ['J', 'G', 'A'] }
+          ]
+
+          },
+          {
+          q: "A library staff member asks if you need help. What's your reply?",
+          options: [
+          { text: "All good, thanks!", value: ['B', 'C', 'D'] },
+          { text: "Yes. Yes, I need so much help and I do not know where to start.", value: ['E', 'A', 'I', 'J', 'H', 'G'] },
+          { text: "What books have been popular lately?", value: ['B', 'C', 'D', 'F', 'J'] },
+          { text: "I don't know, do YOU need help?", value: ['G', 'F'] }
+          ]
+          },
+
+          {
+          q: "A staff member reminds you not to run in the library. You...",
+          options: [
+          { text: "apologize and use your walking feet", value: ['B', 'J', 'D'] },
+          { text: "start skipping, hopping, or electric-sliding", value: ['F', 'I', 'C'] },
+          { text: "stop running...when staff are looking, at least. ", value: ['G', 'E'] },
+          { text: "go outside and get some energy out", value: ['F', 'A', 'H'] }
+          ]
+
+          },
+          {
+          q: "You've spent a good amount of time in the library and need sustinence. You...",
+          options: [
+          { text: "explore the neighborhood for a restaurant or cafe", value: ['C', 'I', 'H', 'B'] },
+          { text: "whip out your handy dandy rice cooker and ingredients to get cooking", value: ['G', 'E', 'A'] },
+          { text: "order delivery to the front desk", value: ['C', 'D', 'I', 'F'] },
+          { text: "ignore it. hunger is nothing compared to your thirst for knowledge", value: ['J', 'I'] }
+          ]
+
+          },
+
+          {
+          q: "You pick up your prints from the print release station. What'd you print?",
+          options: [
+          { text: "40 pictures of owls...whoops, didn't realize it was out of paper", value: ['B', 'E'] },
+          { text: "a return label", value: ['E', 'I', 'J', 'H'] },
+          { text: "flyers for my small business", value: ['E', 'G', 'F', 'J', 'A', 'D'] },
+          { text: "directions from Mapquest", value: ['E', 'J', 'I', 'B', 'C'] }
+          ]
+          },
+
+          {
+          q: "Gotta call the library...what are you calling for?",
+          options: [
+          { text: "what time do you close? are you open for the holidays?", value: ['H', 'B', 'A', 'F'] },
+          { text: "hotspot renewal...What do you mean I can't renew by phone? I do it all the time!", value: ['I', 'J'] },
+          { text: "I'm using Libby but it's asking for a PIN...i don't have one??", value: ['J', 'B', 'D', 'C'] },
+          { text: "_name_ at X Branch. Just transfer me; only they can help.", value: ['I', 'E', 'G'] }
+          ]
+
+          }, 
+          {
+          q: "The library is about to close! What closing song do you play on the intercom?",
+          options: [
+          { text: "Gymnopedie No.3 by Satie", value: ['B', 'I', 'H'] },
+          { text: "Closing Time by Semisonic", value: ['C', 'E',] },
+          { text: "Journey - Don't Stop Believin'", value: ['D', 'J', 'F'] },
+          { text: "Darude - Sandstorm", value: ['A', 'G', 'F', 'C'] }
+          ]   
+          
+          },
+          {
+          q: "Gotta log into the computers...how do you sign in?",
+          options: [
+          { text: "I always have my library card with me...IN MY BRAIN!", value: ['J', 'F', 'I'] },
+          { text: "I don't have a card. Is there a way to log in without one?", value: ['E', 'G'] },
+          { text: "I used up all the time on my card. Can I get a guest pass with two extensions, please?", value: ['C', 'E', 'F'] },
+          { text: "Using my card in my wallet, like a normal person.", value: ['J', 'B', 'D', 'H'] }
+          ]   
+          
+          },
+         {
+          q: "It's New Year's Eve! You're here, at the library!",
+          options: [
+          { text: "What do you mean you close early? What am I supposed to do?", value: ['E', 'I', 'A'] },
+          { text: "Excited to join in on the celebration! Have a great new year!", value: ['B', 'J', 'F'] },
+          { text: "Oh, I thought it'd be closed...huh. Better just go home.", value: ['H', 'D'] },
+          { text: "I brought chocolate for my favorite staff members!", value: ['B', 'C', 'G'] }
+          ]   
+          
+          },
+
+          ];
+
+
+    const resultMap = {
+        A: { type: "3d printer", desc: "level-headed, open minded, perpetually exhausted", img: "3dprinter.png" },
+        B: { type: "Friends of the Library apron", desc: "wise, benevolent, practical", img: "apron.png" },
+        C: { type: "bookcart", desc: "easygoing, speed & strength, very noisy", img: "bookcart.png" },
+        D: { type: "bookend", desc: "resilient, sturdy presence, practical", img: "bookend.png" },
+        E: { type: "all-in-one copy machine/printer", desc: "intimidating but welcoming, industrious, observant", img: "printer.png" },
+        F: { type: "worn out copy of dog man", desc: "makes friends easily, optimistic, escapes death on the regular", img: "dogman.png" },
+        G: { type: "Penelope the unicorn", desc: "magical, playful charisma, occasional recklessness", img: "penelope.png" },
+        H: { type: "librarymate", desc: "trustworthy, not a giver but a taker, push to start?", img: "SpicedChailatte.png" },
+        I: { type: "hotspot", desc: "confident, effective communicator, local celebrity", img: "hotspot.png" },
+        J: { type: "library card", desc: "always a giver & rarely a taker, gets lost easily, underrated", img: "card.png" },
+    };
+
+    let score = {
+        A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0, I: 0, J: 0, K: 0, L: 0
+    };
+
+
+    let currentQuestion = 0;
+    const chat = document.getElementById("chat");
+    const optionsDiv = document.getElementById("options");
+    const chatContainer = document.getElementById("chat-container");
+
+    function scrollToBottom() {
+        setTimeout(() => {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }, 10);
+    }
+
+
+
+    function showTypingAnimation(callback) {
+      const typingBubble = document.createElement("div");
+      typingBubble.className = "typing-bubble bg-white px-4 py-2 rounded-lg shadow self-start max-w-[80%] flex items-center";
+      typingBubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+      chat.appendChild(typingBubble);
+      scrollToBottom();
+      setTimeout(() => {
+        typingBubble.remove();
+        const audio = new Audio("media/popup.wav");
+        audio.play();
+        callback();
+      }, 1000);
+    }
+
+    let introIndex = 0;
+    function showIntro() {
+      if (introIndex < introMessages.length) {
+        showTypingAnimation(() => {
+          const bubble = document.createElement("div");
+          bubble.className = "bg-white px-4 py-2 rounded-lg shadow self-start max-w-[80%]";
+          bubble.innerText = introMessages[introIndex];
+          chat.appendChild(bubble);
+          scrollToBottom();
+          introIndex++;
+          setTimeout(showIntro, 1000);
+        });
+      } else {
+        showIntroOptions();
+      }
+    }
+
+    function showQuestion(index) {
+      const q = questions[index];
+      showTypingAnimation(() => {
+        const bubble = document.createElement("div");
+        bubble.className = "bg-white px-4 py-2 rounded-lg shadow self-start max-w-[80%]";
+        bubble.innerText = q.q;
+        chat.appendChild(bubble);
+        scrollToBottom();
+
+        optionsDiv.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "bg-[#ffa8a8] text-pink-900 p-2 px-4 rounded-full text-left hover:bg-pink-100 transition w-full";
+          btn.innerText = `${opt.text}`;
+          btn.onclick = () => {
+            opt.value.forEach(drink => score[drink]++);
+            showUserReply(opt.text);
+          };
+          optionsDiv.appendChild(btn);
+        });
+      });
+    }
+
+    function showUserReply(text) {
+        optionsDiv.innerHTML = "";
+
+        const bubble = document.createElement("div");
+        bubble.className = "bg-pink-100 px-4 py-2 rounded-lg shadow self-end w-fit max-w-[80%] text-right";
+        bubble.innerText = text;
+        chat.appendChild(bubble);
+        scrollToBottom();
+        setTimeout(() => showNextQuestion(), 500);
+    }
+
+
+    function showIntroOptions() {
+        optionsDiv.innerHTML = "";
+        introOptions.forEach((opt, i) => {
+            const btn = document.createElement("button");
+            btn.className = "bg-[#ffa8a8] text-pink-900 p-2 px-4 rounded-full text-left hover:bg-pink-100 transition w-full";
+            btn.innerText = `${opt.text}`;
+            btn.onclick = () => {
+            const bubble = document.createElement("div");
+            bubble.className = "bg-pink-100 px-4 py-2 rounded-lg shadow self-end w-fit max-w-[80%] text-right";
+            bubble.innerText = opt.text;
+            chat.appendChild(bubble);
+            scrollToBottom();
+            optionsDiv.innerHTML = "";
+            setTimeout(() => showQuestion(currentQuestion), 500);
+            };
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    const outroMessages = [
+      "Okay! We're all done!",
+      "Wanna see what library thing you are?"
+    ];
+
+    let outroIndex = 0;
+    function showOutro() {
+      if (outroIndex < outroMessages.length) {
+        showTypingAnimation(() => {
+          const bubble = document.createElement("div");
+          bubble.className = "bg-white px-4 py-2 rounded-lg shadow self-start max-w-[80%]";
+          bubble.innerText = outroMessages[outroIndex];
+          chat.appendChild(bubble);
+          scrollToBottom();
+          outroIndex++;
+          setTimeout(showOutro, 1000);
+        });
+      } else {
+        showOutroOption();
+      }
+    }
+
+    function showOutroOption() {
+      optionsDiv.innerHTML = "";
+      const btn = document.createElement("button");
+      btn.className = "bg-[#ffa8a8] text-pink-900 p-2 px-4 rounded-full text-left hover:bg-pink-100 transition w-full";
+      btn.innerText = "Let’s go! ♥";
+      btn.onclick = () => {
+        const bubble = document.createElement("div");
+        bubble.className = "bg-pink-100 px-4 py-2 rounded-lg shadow self-end w-fit max-w-[80%] text-right";
+        bubble.innerText = "Let’s go! ♥";
+        chat.appendChild(bubble);
+        scrollToBottom();
+        optionsDiv.innerHTML = "";
+
+        const result = calculateResult();
+        const queryParams = new URLSearchParams({
+          img: result.img,
+          type: result.type,
+          desc: result.desc
+        }).toString();
+
+        setTimeout(() => {
+          window.location.href = `display.html?${queryParams}`;
+        }, 500);
+      };
+      optionsDiv.appendChild(btn);
+    }
+
+    function showNextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    showQuestion(currentQuestion);
+  } else {
+    showOutro();
+  }
+}
+
+
+    function calculateResult() {
+      let maxKey = "A", maxVal = 0;
+      for (const key in score) {
+        if (score[key] > maxVal) {
+          maxKey = key;
+          maxVal = score[key];
+        }
+      }
+      return resultMap[maxKey];
+    }
+
+    const infoBtn = document.getElementById("info-btn");
+    const infoBox = document.getElementById("info-box");
+    infoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      infoBox.classList.toggle("hidden");
+    });
+    document.addEventListener("click", (e) => {
+      if (!infoBox.contains(e.target) && e.target !== infoBtn) {
+        infoBox.classList.add("hidden");
+      }
+    });
+
+
+
+    showIntro();
+  </script>
+
+</body>
+</html>
