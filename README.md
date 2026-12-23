@@ -10,11 +10,17 @@
 
 ❀ Custom-built MBTI-inspired personality quiz
 
-❀ Art by Gabi and Debbie
-
 ❀ Chat based interface
 
 ❀ Fully responsive design (mobile + desktop)
+
+❀ Art by Gabi, Tiffany, & Debbie
+
+❀ Questions sourced from Millbrae Library staff
+
+❀ Results based on REAL LIFE objects and events
+
+❀ Silliness and holiday joy!
 
 ---
 
