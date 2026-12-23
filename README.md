@@ -10,7 +10,7 @@ This quiz was thrown together using code by https://manasvinaik.github.io/cuppat
 
 ## Features
 
-❀ Custom-built MBTI-inspired personality quiz
+🕮 Custom-built MBTI-inspired personality quiz
 
 🕮 Chat based interface
 
