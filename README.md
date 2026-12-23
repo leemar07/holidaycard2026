@@ -1,6 +1,8 @@
 # Library Day!❀
 
-*What Library Object Are You?* is a silly, cobbled-together library-themed personality quiz where your answers to a series of curated questions reveal a library-related-thing that matches your personality. It’s been thrown together using code by https://manasvinaik.github.io/cuppatype/ who gives permission for others to use it as a base for their own creations, such as this one!
+*Library Day!* is Millbrae Library's 2026 holiday card. This silly, cobbled-together library-themed personality quiz tells you what library-related-thing matches your personality based on your answers to a series of curated questions. 
+
+This quiz was thrown together using code by https://manasvinaik.github.io/cuppatype/ who gives permission for others to use it as a base for their own creations, such as this one!
 
 
 
@@ -17,6 +19,10 @@
 ❀ Art by Gabi, Tiffany, & Debbie
 
 ❀ Questions sourced from Millbrae Library staff
+
+❀ Some hip gifs featuring Kristen, her Full House collection, and some cardboard snowmen
+
+❀ A stylish background photo depicting one of Nancy's finest seasonal sculptural works, featuring costume pieces by Debbie and decor from Andrea
 
 ❀ Results based on REAL LIFE objects and events
 
