@@ -26,8 +26,6 @@
 
 ## Screenshots
 
-### ❀ Landing Page  
-![Landing Page](media/ss1.png)
 
 ### ❀ The Quiz
 ![Question Interface](media/ss2.png)
