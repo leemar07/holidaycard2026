@@ -1,4 +1,4 @@
-# Library Day!❀
+# 🕮Library Day!🕮
 
 *Library Day!* is Millbrae Library's 2026 holiday card. This silly, cobbled-together library-themed personality quiz tells you what library-related-thing matches your personality based on your answers to a series of curated questions. 
 
@@ -12,31 +12,31 @@ This quiz was thrown together using code by https://manasvinaik.github.io/cuppat
 
 ❀ Custom-built MBTI-inspired personality quiz
 
-❀ Chat based interface
+🕮 Chat based interface
 
-❀ Fully responsive design (mobile + desktop)
+🕮 Fully responsive design (mobile + desktop)
 
-❀ Art by Gabi, Tiffany, & Debbie
+🕮 Art by Gabi, Tiffany, & Debbie
 
-❀ Questions sourced from Millbrae Library staff
+🕮 Questions sourced from Millbrae Library staff
 
-❀ Some hip gifs featuring Kristen, her Full House collection, and some cardboard snowmen
+🕮 Some hip gifs featuring Kristen, her Full House collection, and some cardboard snowmen
 
-❀ A stylish background photo depicting one of Nancy's finest seasonal sculptural works, featuring costume pieces by Debbie and decor from Andrea
+🕮 A stylish background photo depicting one of Nancy's finest seasonal sculptural works, featuring costume pieces by Debbie and decor from Andrea
 
-❀ Results based on REAL LIFE objects and events
+🕮 Results based on REAL LIFE objects and events
 
-❀ Silliness and holiday joy!
+🕮 Silliness and holiday joy!
 
 ---
 
 ## Screenshots
 
 
-### ❀ The Quiz
+### 🕮 The Quiz
 ![Question Interface](media/ss2.png)
 
-### ❀ Different Results customized for you! 
+### 🕮 Different Results customized for you! 
 ![Result Page](media/ss3.png)
 
 ---
